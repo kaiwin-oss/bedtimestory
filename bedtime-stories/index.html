@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bedtime Stories - Magical Story Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="stars"></div>
+        <div class="loading-content">
+            <div class="moon-loader">
+                <div class="moon"></div>
+                <div class="star star-1">✨</div>
+                <div class="star star-2">⭐</div>
+                <div class="star star-3">✨</div>
+            </div>
+            <h2 class="loading-text">Creating magic...</h2>
+            <p class="loading-status">Checking your setup...</p>
+        </div>
+    </div>
+
+    <!-- API Setup Modal -->
+    <div id="apiSetupModal" class="modal">
+        <div class="modal-content">
+            <h2>✨ Welcome to Bedtime Stories ✨</h2>
+            <p>To create magical stories, we need to set up your API keys:</p>
+            
+            <div class="api-setup-form">
+                <div class="input-group">
+                    <label for="openaiKey">
+                        <span class="icon">🔑</span>
+                        OpenAI API Key
+                        <small>(For story generation and illustrations)</small>
+                    </label>
+                    <input type="password" id="openaiKey" placeholder="sk-..." />
+                    <small class="help-text">
+                        <a href="https://platform.openai.com/api-keys" target="_blank">Get your OpenAI API key here</a>
+                    </small>
+                </div>
+                
+                <div class="input-group">
+                    <label for="dupdubKey">
+                        <span class="icon">🎙️</span>
+                        DupDub API Key (Optional)
+                        <small>(For professional voice narration)</small>
+                    </label>
+                    <input type="password" id="dupdubKey" placeholder="Your DupDub API key" />
+                    <small class="help-text">
+                        <a href="https://dupdub.com" target="_blank">Get your DupDub API key here</a>
+                    </small>
+                </div>
+                
+                <button id="saveApiKeys" class="btn btn-primary">
+                    <span>Save and Start Creating</span>
+                    <span class="icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="app-container hidden">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="moon-icon">🌙</span>
+                    <h1>Bedtime Stories</h1>
+                    <div class="stars-decoration">
+                        <span>⭐</span>
+                        <span>✨</span>
+                        <span>⭐</span>
+                    </div>
+                </div>
+                <button id="settingsBtn" class="settings-btn" title="Settings">⚙️</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Story Form -->
+            <section id="storyForm" class="story-form-section">
+                <div class="form-card">
+                    <h2>Create Your Magical Story</h2>
+                    
+                    <form id="storyGeneratorForm">
+                        <!-- Child's Name -->
+                        <div class="form-group">
+                            <label for="childName">
+                                <span class="label-icon">👶</span>
+                                Child's Name
+                            </label>
+                            <input 
+                                type="text" 
+                                id="childName" 
+                                name="childName" 
+                                placeholder="Enter the child's name" 
+                                required
+                                class="form-input"
+                            />
+                        </div>
+
+                        <!-- Main Character -->
+                        <div class="form-group">
+                            <label for="mainCharacter">
+                                <span class="label-icon">🦄</span>
+                                Main Character
+                            </label>
+                            <select id="mainCharacter" name="mainCharacter" class="form-select" required>
+                                <option value="">Choose a character...</option>
+                                <optgroup label="Animals">
+                                    <option value="bear">🐻 Friendly Bear</option>
+                                    <option value="rabbit">🐰 Curious Rabbit</option>
+                                    <option value="fox">🦊 Clever Fox</option>
+                                    <option value="owl">🦉 Wise Owl</option>
+                                    <option value="cat">🐱 Playful Cat</option>
+                                    <option value="dog">🐕 Loyal Dog</option>
+                                    <option value="dragon">🐲 Friendly Dragon</option>
+                                </optgroup>
+                                <optgroup label="Fantasy">
+                                    <option value="fairy">🧚 Magical Fairy</option>
+                                    <option value="knight">⚔️ Brave Knight</option>
+                                    <option value="princess">👸 Kind Princess</option>
+                                    <option value="wizard">🧙 Wise Wizard</option>
+                                    <option value="unicorn">🦄 Magical Unicorn</option>
+                                </optgroup>
+                                <optgroup label="Adventure">
+                                    <option value="explorer">🗺️ Curious Explorer</option>
+                                    <option value="astronaut">👨‍🚀 Space Astronaut</option>
+                                    <option value="pirate">🏴‍☠️ Friendly Pirate</option>
+                                    <option value="detective">🔍 Smart Detective</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <!-- Story Theme -->
+                        <div class="form-group">
+                            <label>
+                                <span class="label-icon">🎭</span>
+                                Story Theme
+                            </label>
+                            <div class="radio-group">
+                                <label class="radio-card">
+                                    <input type="radio" name="storyTheme" value="peaceful" checked>
+                                    <div class="radio-card-content">
+                                        <span class="theme-icon">🌙</span>
+                                        <span class="theme-name">Peaceful Dreams</span>
+                                        <small>Gentle & calming</small>
+                                    </div>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="storyTheme" value="fairytale">
+                                    <div class="radio-card-content">
+                                        <span class="theme-icon">🏰</span>
+                                        <span class="theme-name">Fairy Tale</span>
+                                        <small>Magical adventure</small>
+                                    </div>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="storyTheme" value="space">
+                                    <div class="radio-card-content">
+                                        <span class="theme-icon">🚀</span>
+                                        <span class="theme-name">Space Journey</span>
+                                        <small>Wonder & discovery</small>
+                                    </div>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="storyTheme" value="forest">
+                                    <div class="radio-card-content">
+                                        <span class="theme-icon">🌳</span>
+                                        <span class="theme-name">Forest Friends</span>
+                                        <small>Nature & friendship</small>
+                                    </div>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="storyTheme" value="treasure">
+                                    <div class="radio-card-content">
+                                        <span class="theme-icon">🏴‍☠️</span>
+                                        <span class="theme-name">Treasure Hunt</span>
+                                        <small>Mild adventure</small>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Story Length -->
+                        <div class="form-group">
+                            <label for="storyLength">
+                                <span class="label-icon">📏</span>
+                                Story Length
+                                <span id="lengthDisplay" class="length-display">Medium (4-5 minutes)</span>
+                            </label>
+                            <div class="slider-container">
+                                <span class="slider-label">Short</span>
+                                <input 
+                                    type="range" 
+                                    id="storyLength" 
+                                    name="storyLength" 
+                                    min="1" 
+                                    max="3" 
+                                    value="2" 
+                                    class="form-slider"
+                                />
+                                <span class="slider-label">Long</span>
+                            </div>
+                        </div>
+
+                        <!-- Additional Options -->
+                        <div class="form-group">
+                            <label>
+                                <span class="label-icon">✨</span>
+                                Additional Options
+                            </label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="includeMoral" name="includeMoral">
+                                    <span class="checkbox-custom"></span>
+                                    Include a lesson or moral
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Special Details -->
+                        <div class="form-group">
+                            <label for="specialDetails">
+                                <span class="label-icon">💝</span>
+                                Special Details
+                                <small>(Optional - favorite toy, pet name, etc.)</small>
+                            </label>
+                            <textarea 
+                                id="specialDetails" 
+                                name="specialDetails" 
+                                class="form-textarea" 
+                                rows="3" 
+                                placeholder="Add any special details to make the story more personal..."
+                            ></textarea>
+                        </div>
+
+                        <!-- Generate Button -->
+                        <button type="submit" class="btn btn-generate">
+                            <span class="btn-text">Create Magical Story</span>
+                            <span class="btn-icon">✨</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Story Display -->
+            <section id="storyDisplay" class="story-display-section hidden">
+                <div class="story-container">
+                    <!-- Story Header -->
+                    <div class="story-header">
+                        <button id="backToForm" class="btn-back">
+                            <span>←</span> Create Another Story
+                        </button>
+                        <h2 id="storyTitle" class="story-title"></h2>
+                    </div>
+
+                    <!-- Audio Controls -->
+                    <div id="audioControls" class="audio-controls hidden">
+                        <button id="playPauseBtn" class="play-pause-btn">
+                            <span class="play-icon">▶️</span>
+                            <span class="pause-icon hidden">⏸️</span>
+                        </button>
+                        
+                        <div class="progress-container">
+                            <span id="currentTime" class="time">0:00</span>
+                            <div class="progress-bar">
+                                <div id="progressFill" class="progress-fill"></div>
+                            </div>
+                            <span id="duration" class="time">0:00</span>
+                        </div>
+                        
+                        <div class="speed-controls">
+                            <label for="speedSelect" class="speed-label">
+                                <span>🐢</span>
+                            </label>
+                            <select id="speedSelect" class="speed-select">
+                                <option value="0.8">Sleepy</option>
+                                <option value="0.9" selected>Gentle</option>
+                                <option value="1.0">Normal</option>
+                            </select>
+                        </div>
+                        
+                        <button id="volumeBtn" class="volume-btn">
+                            🔊
+                        </button>
+                    </div>
+
+                    <!-- Story Content -->
+                    <div id="storyContent" class="story-content">
+                        <!-- Story text and illustrations will be inserted here -->
+                    </div>
+
+                    <!-- Story Actions -->
+                    <div class="story-actions">
+                        <button id="saveStoryBtn" class="btn btn-secondary">
+                            <span>💾</span> Save Story
+                        </button>
+                        <button id="regenerateBtn" class="btn btn-secondary">
+                            <span>🔄</span> Regenerate
+                        </button>
+                        <button id="newStoryBtn" class="btn btn-primary">
+                            <span>✨</span> Create New Story
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Generation Progress -->
+            <div id="generationProgress" class="generation-progress hidden">
+                <div class="progress-card">
+                    <div class="magic-animation">
+                        <div class="wand">✨</div>
+                        <div class="sparkles">
+                            <span>⭐</span>
+                            <span>✨</span>
+                            <span>🌟</span>
+                        </div>
+                    </div>
+                    
+                    <h3>Creating Your Magical Story</h3>
+                    
+                    <div class="progress-steps">
+                        <div id="step1" class="progress-step active">
+                            <span class="step-icon">📝</span>
+                            <span class="step-text">Writing your personalized story...</span>
+                            <span class="step-check hidden">✅</span>
+                        </div>
+                        <div id="step2" class="progress-step">
+                            <span class="step-icon">🎨</span>
+                            <span class="step-text">Creating beautiful illustrations...</span>
+                            <span class="step-check hidden">✅</span>
+                        </div>
+                        <div id="step3" class="progress-step">
+                            <span class="step-icon">🎙️</span>
+                            <span class="step-text">Preparing narrator voice...</span>
+                            <span class="step-check hidden">✅</span>
+                        </div>
+                    </div>
+                    
+                    <p class="progress-message">This will take 2-3 minutes. The magic is worth the wait!</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="footer-decoration">
+                    <span>🌙</span>
+                    <span>⭐</span>
+                    <span>✨</span>
+                    <span>🌟</span>
+                    <span>💫</span>
+                </div>
+                <p>Sweet dreams and magical stories 💝</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="config/apiKeys.js"></script>
+    <script src="scripts/apiManager.js"></script>
+    <script src="scripts/storyGenerator.js"></script>
+    <script src="scripts/imageGenerator.js"></script>
+    <script src="scripts/audioManager.js"></script>
+    <script src="scripts/uiController.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>

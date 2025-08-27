@@ -1,0 +1,40 @@
+{
+  "name": "bedtime-stories-generator",
+  "version": "1.0.0",
+  "description": "A magical bedtime stories generator that creates personalized stories with AI-generated text, illustrations, and voice narration",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "serve": "npx serve .",
+    "dev": "npx live-server --port=8080"
+  },
+  "keywords": [
+    "bedtime",
+    "stories",
+    "children",
+    "ai",
+    "gpt-4",
+    "dall-e",
+    "storytelling",
+    "kids",
+    "generator"
+  ],
+  "author": "Bedtime Stories Team",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "serve": "^14.2.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/bedtime-stories-generator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/bedtime-stories-generator/issues"
+  },
+  "homepage": "https://github.com/yourusername/bedtime-stories-generator#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
